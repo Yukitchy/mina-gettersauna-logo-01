@@ -24,5 +24,7 @@ python3 tools/cut.py $ok >> $L 2>&1
 for n in $ok; do echo "$n gen=$(alpha gen/$n.png) out=$(alpha out/$n.png)" >> $L; done
 [[ ${#ok} -lt 10 ]] && { echo "未完のため公開しない" >> $L; exit 1; }
 python3 tools/build.py >> $L && node tools/shot.js >> $L 2>&1
-git add -A && git commit -qm "ゲッターザウナ ロゴ5案＋タイプロゴ5案（ChatGPT画像生成・透過）ボード" && git push -q -u origin main >> $L 2>&1 && echo PUBLISHED >> $L
+git add -A && git commit -qm "ゲッターザウナ ロゴ5案＋タイプロゴ5案（ChatGPT画像生成・透過）ボード
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q -u origin main >> $L 2>&1 && echo PUBLISHED >> $L
 sleep 90; curl -s https://yukitchy.github.io/mina-gettersauna-logo-01/ | grep -o 'og:[a-z]*" content="[^"]*"' >> $L
